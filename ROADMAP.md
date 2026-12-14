@@ -16,6 +16,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 ## Next priorities
 
 ### Reliability and maintainability
+- [ ] [#4 Add focused unit tests for resource-sync parsing edge cases](https://github.com/LDariusN/qa-automation-tracking/issues/4)
 - [x] Add a committed npm lockfile and move CI to deterministic `npm ci` installs.
 - [x] Add a documented data-validation step for generated curriculum and progress files.
 - [ ] Review external integrations for API changes, rate limits, and graceful failure behavior.
@@ -23,10 +24,14 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 - [ ] Add focused unit tests for resource-sync helpers alongside end-to-end coverage.
 
 ### User experience and accessibility
+- [ ] [#5 Expand keyboard and accessible-name regression coverage](https://github.com/LDariusN/qa-automation-tracking/issues/5)
 - [ ] Audit keyboard navigation and visible focus across all interactive areas.
 - [ ] Review color contrast and semantic labels for progress and mastery controls.
 - [ ] Add clear empty, loading, stale-data, and sync-error states for integrations.
 - [ ] Validate the main workflows across current desktop and mobile browsers.
+
+### Documentation
+- [ ] [#6 Document the 14 resource adapters and their sync requirements](https://github.com/LDariusN/qa-automation-tracking/issues/6)
 
 ### Open-source readiness
 - [x] Select and publish an explicit open-source license.
