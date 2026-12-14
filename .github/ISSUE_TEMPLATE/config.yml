@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/LDariusN/qa-automation-tracking/blob/main/SECURITY.md
+    about: Please follow the private reporting guidance. Do not post vulnerabilities publicly.
