@@ -124,6 +124,7 @@ try{
   need('14 career cards',await page.locator('.career-phase').count()===14);
   need('skip link',await page.locator('.skip-link').count()===1);
   need('FCC status is live region',await page.locator('#fccStatus[role="status"][aria-live="polite"]').count()===1);
+  need('FCC username input has accessible name',await page.locator('#fccUsername').getAttribute('aria-label')==='freeCodeCamp username');
   need('14 resource adapters rendered',await page.locator('[data-resource-adapter]').count()===14);
   need('resource registry reports 14 adapters',await page.locator('#resourceAdapterCount').textContent()==='14');
   need('resource registry has two automatic progress adapters',await page.locator('[data-sync-mode="progress"]').count()===2);

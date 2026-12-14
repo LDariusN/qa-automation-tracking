@@ -1,9 +1,18 @@
 {
   "name": "qa-automation-tracking",
+  "version": "0.1.0",
+  "description": "Browser-based QA automation learning roadmap and progress tracker",
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "qa": "node tests/qa-playwright.mjs"
+    "build:curriculum": "node scripts/build-fcc-curriculum.mjs",
+    "sync:progress": "node scripts/update-fcc-progress.mjs",
+    "qa": "node tests/qa-playwright.mjs",
+    "test": "npm run qa"
   },
   "devDependencies": {
     "playwright": "1.63.0"

@@ -1,0 +1,64 @@
+name: Publish first release
+
+on:
+  workflow_run:
+    workflows: ["Deploy QA Automation Roadmap"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-first-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout deployment commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Wait for Roadmap QA on the same commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            run="$(gh run list --workflow "Roadmap QA" --commit "$SHA" --event push --limit 5 --json status,conclusion --jq '.[0] // empty')"
+            status="$(printf '%s' "$run" | jq -r '.status // empty')"
+            conclusion="$(printf '%s' "$run" | jq -r '.conclusion // empty')"
+            if [ "$status" = "completed" ]; then
+              if [ "$conclusion" = "success" ]; then
+                echo "Roadmap QA passed for $SHA."
+                exit 0
+              fi
+              echo "::error::Roadmap QA did not pass for $SHA (conclusion: $conclusion)."
+              exit 1
+            fi
+            echo "Waiting for Roadmap QA (attempt $attempt/20; status: ${status:-not found})."
+            sleep 30
+          done
+          echo "::error::Timed out waiting for Roadmap QA on $SHA."
+          exit 1
+
+      - name: Publish v0.1.0 if it does not exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo "v0.1.0 already exists; skipping duplicate release."
+          else
+            gh release create v0.1.0 \
+              --target "$SHA" \
+              --title "QA Automation Roadmap v0.1.0" \
+              --notes-file RELEASE_NOTES_v0.1.0.md
+          fi
