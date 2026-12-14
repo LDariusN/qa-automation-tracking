@@ -16,11 +16,11 @@ The project is maintained as a browser-based learning and progress tracker. Cont
 Requirements: Node.js 22, npm, and network access for the curriculum/profile sync steps.
 
 ```bash
-npm install
+npm ci
 npm run build:curriculum
 npm run sync:progress
 npx playwright install --with-deps chromium
-npm run qa
+npm test
 ```
 
 The QA suite reads the generated `fcc-javascript-v9.json` and `fcc-progress.json` files. Run the two generation/sync scripts before running Playwright. The test suite creates visual smoke artifacts in `artifacts/`; these are local test outputs and should not be committed.
@@ -47,4 +47,4 @@ If you do not want to synchronize a real freeCodeCamp profile, use a test config
 
 ## License
 
-The repository currently has no declared license. Please do not assume that contribution grants permission to reuse or redistribute the project outside the rights granted by applicable law. The maintainer must select and publish a license before the project can invite contributions under a defined open-source license.
+This repository is distributed under the MIT License. By submitting a contribution, you agree that it may be distributed under the same license. Please ensure you have the right to submit the contribution and that it does not include third-party material without compatible licensing.
