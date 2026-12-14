@@ -1,5 +1,5 @@
 (function(root){
-  function normalizeIds(ids){return [...new Set((Array.isArray(ids)?ids:[]).map(x=>String(x||'').trim()).filter(Boolean))]}
+  function normalizeIds(ids){return [...new Set((Array.isArray(ids)?ids:[]).filter(x=>x!==null&&x!==undefined).map(x=>String(x).trim()).filter(Boolean))]}
   function ensureState(raw){
     let parsed=null;try{parsed=typeof raw==='string'?JSON.parse(raw):raw}catch(_e){}
     const state=parsed&&typeof parsed==='object'?parsed:{version:2,observations:{}};
@@ -36,9 +36,15 @@
     return r.json();
   }
   function parseRepo(raw){
-    const s=String(raw||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/^\/+|\/+$/g,'');
-    const parts=s.split('/');
-    return parts.length>=2&&parts[0]&&parts[1]?parts[0]+'/'+parts[1]:null;
+    const s=String(raw||'').trim();if(!s)return null;
+    let path=s;
+    if(/^https?:\/\//i.test(s)){
+      try{const u=new URL(s);if(u.hostname.toLowerCase()!=='github.com'||u.username||u.password||u.search||u.hash)return null;path=u.pathname.replace(/^\\/+|\\/+$/g,'');}
+      catch(_e){return null}
+    }
+    path=path.replace(/\\.git$/i,'');
+    const parts=path.split('/');
+    return parts.length===2&&/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(parts[0])&&/^[A-Za-z0-9._-]+$/.test(parts[1])?parts[0]+'/'+parts[1]:null;
   }
   async function syncGitHubActions(repo,options={}){
     const name=parseRepo(repo);if(!name)throw new Error('Invalid GitHub repository');
