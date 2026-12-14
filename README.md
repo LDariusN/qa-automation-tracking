@@ -1,12 +1,12 @@
 # QA Automation Roadmap
 
-A browser-based learning and progress tracker for a structured QA automation learning path. The project combines a phase-based roadmap, practical learning-unit tracking, mastery checks, review reminders, career-preparation resources, and optional external learning-progress integrations.
+A browser-based learning and progress tracker built by its maintainer to plan and measure a structured transition into QA automation. It is designed for individual QA learners who need a practical roadmap, evidence-based mastery checks, review reminders, career-preparation resources, and optional learning-progress integrations.
 
 > **Project status:** Personal project / actively maintained by its primary maintainer. The repository currently has no published release or declared open-source license. Until a license is added, do not assume that the code is licensed for reuse.
 
 ## What it does
 
-- **Structured roadmap:** 14 learning phases with 160 trackable roadmap units.
+- **Structured roadmap:** 14 learning phases with 83 trackable roadmap units.
 - **Mastery workflow:** each roadmap unit can be marked Learned, Recall, and Apply; the UI reports mastery when all required steps are complete.
 - **Progress dashboard:** learning activity, XP/level, streak and review-oriented views.
 - **freeCodeCamp integration:** generates the JavaScript v9 curriculum from freeCodeCamp's public curriculum data and can synchronize completed challenge IDs from a public profile.
@@ -31,12 +31,12 @@ The curriculum and progress counts are generated from upstream data. They can ch
 
 ## Local setup
 
-Clone the repository and install its pinned development dependency:
+Clone the repository and install the exact dependency versions recorded in the lockfile:
 
 ```bash
 git clone https://github.com/LDariusN/qa-automation-tracking.git
 cd qa-automation-tracking
-npm install
+npm ci
 ```
 
 Generate the current freeCodeCamp JavaScript v9 curriculum:
@@ -55,7 +55,7 @@ Install Chromium and run the browser regression suite:
 
 ```bash
 npx playwright install --with-deps chromium
-npm run qa
+npm test
 ```
 
 The QA script expects the generated `fcc-javascript-v9.json` and `fcc-progress.json` files. Generate them before running the suite. Browser screenshots and other smoke-test artifacts are written to `artifacts/`.
@@ -94,4 +94,4 @@ Please do not publish API keys, access tokens, passwords, or personal account da
 
 ## License
 
-No license has been selected for this repository yet. A public GitHub repository is not automatically open source, and copyright remains with the respective rights holders unless a license says otherwise. A license must be selected by the maintainer before others can be granted reuse permissions.
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for the full terms.
