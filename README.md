@@ -2,7 +2,7 @@
 
 A browser-based learning and progress tracker built by its maintainer to plan and measure a structured transition into QA automation. It is designed for individual QA learners who need a practical roadmap, evidence-based mastery checks, review reminders, career-preparation resources, and optional learning-progress integrations.
 
-> **Project status:** Personal project / actively maintained by its primary maintainer. The repository currently has no published release or declared open-source license. Until a license is added, do not assume that the code is licensed for reuse.
+> **Project status:** Personal project maintained by its primary maintainer. The project is MIT-licensed; no versioned release has been published yet.
 
 ## What it does
 
@@ -75,6 +75,8 @@ Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch wh
 | --- | --- |
 | `index.html` | Main browser application and roadmap UI |
 | `resource-sync.js` | Shared external-resource observation and sync helpers |
+| `package.json` | Project metadata, scripts, and pinned Playwright dependency |
+| `package-lock.json` | Exact npm dependency resolution for reproducible installs |
 | `scripts/build-fcc-curriculum.mjs` | Fetches and assembles freeCodeCamp JavaScript v9 curriculum data |
 | `scripts/update-fcc-progress.mjs` | Reads the configured public freeCodeCamp profile and writes progress data |
 | `tests/qa-playwright.mjs` | End-to-end browser regression suite |
