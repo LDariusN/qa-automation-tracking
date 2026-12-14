@@ -92,7 +92,7 @@ Generated curriculum/progress JSON, browser artifacts, and installed dependencie
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md) and the [project roadmap issue](https://github.com/LDariusN/qa-automation-tracking/issues/7). Good first contributions: [keyboard/accessibility checks](https://github.com/LDariusN/qa-automation-tracking/issues/5), and [resource-adapter documentation](https://github.com/LDariusN/qa-automation-tracking/issues/6). First-release gates are documented in [RELEASING.md](RELEASING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md) and the [project roadmap issue](https://github.com/LDariusN/qa-automation-tracking/issues/7). Good first contributions: [keyboard/accessibility checks](https://github.com/LDariusN/qa-automation-tracking/issues/5). First-release gates are documented in [RELEASING.md](RELEASING.md).
 
 ## Security
 
