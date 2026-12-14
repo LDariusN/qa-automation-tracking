@@ -17,7 +17,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 
 ### Reliability and maintainability
 - [x] Add a committed npm lockfile and move CI to deterministic `npm ci` installs.
-- [ ] Add a documented data-validation step for generated curriculum and progress files.
+- [x] Add a documented data-validation step for generated curriculum and progress files.
 - [ ] Review external integrations for API changes, rate limits, and graceful failure behavior.
 - [ ] Split the large single-page application into maintainable modules without changing behavior.
 - [ ] Add focused unit tests for resource-sync helpers alongside end-to-end coverage.
