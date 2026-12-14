@@ -10,7 +10,7 @@ A browser-based learning and progress tracker built by its maintainer to plan an
 - **Mastery workflow:** each roadmap unit can be marked Learned, Recall, and Apply; the UI reports mastery when all required steps are complete.
 - **Progress dashboard:** learning activity, XP/level, streak and review-oriented views.
 - **freeCodeCamp integration:** generates the JavaScript v9 curriculum from freeCodeCamp's public curriculum data and can synchronize completed challenge IDs from a public profile.
-- **Resource sync framework:** adapters for supported external learning and activity sources, with automatic, configured, or manual sync modes.
+- **Resource sync framework:** five external platform sources plus nine local roadmap progress signals, with automatic, configured, or manual tracking modes. See [the adapter reference](RESOURCE_ADAPTERS.md) for exact behavior, setup, and privacy limits.
 - **Browser QA:** Playwright regression checks exercise core dashboard, progress, persistence, integration, and responsive-layout behavior.
 - **GitHub Actions:** automated browser QA and GitHub Pages build/deployment workflows.
 
@@ -75,6 +75,7 @@ Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch wh
 | --- | --- |
 | `index.html` | Main browser application and roadmap UI |
 | `resource-sync.js` | Shared external-resource observation and sync helpers |
+| `RESOURCE_ADAPTERS.md` | Accurate reference for external sources, local signals, setup, and privacy |
 | `phase13-interview-cv.html` | Standalone interview and CV preparation companion |
 | `package.json` | Project metadata, scripts, and pinned Playwright dependency |
 | `package-lock.json` | Exact npm dependency resolution for reproducible installs |
@@ -91,7 +92,7 @@ Generated curriculum/progress JSON, browser artifacts, and installed dependencie
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md) and the [project roadmap issue](https://github.com/LDariusN/qa-automation-tracking/issues/7). Good first contributions: [resource-sync edge tests](https://github.com/LDariusN/qa-automation-tracking/issues/4), [keyboard/accessibility checks](https://github.com/LDariusN/qa-automation-tracking/issues/5), and [resource-adapter documentation](https://github.com/LDariusN/qa-automation-tracking/issues/6). First-release gates are documented in [RELEASING.md](RELEASING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md) and the [project roadmap issue](https://github.com/LDariusN/qa-automation-tracking/issues/7). Good first contributions: [keyboard/accessibility checks](https://github.com/LDariusN/qa-automation-tracking/issues/5), and [resource-adapter documentation](https://github.com/LDariusN/qa-automation-tracking/issues/6). First-release gates are documented in [RELEASING.md](RELEASING.md).
 
 ## Security
 
