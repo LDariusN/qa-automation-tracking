@@ -39,10 +39,10 @@
     const s=String(raw||'').trim();if(!s)return null;
     let path=s;
     if(/^https?:\/\//i.test(s)){
-      try{const u=new URL(s);if(u.hostname.toLowerCase()!=='github.com'||u.username||u.password||u.search||u.hash)return null;path=u.pathname.replace(/^\\/+|\\/+$/g,'');}
+      try{const u=new URL(s);if(u.hostname.toLowerCase()!=='github.com'||u.username||u.password||u.search||u.hash)return null;path=u.pathname.replace(/^\/+|\/+$/g,'');}
       catch(_e){return null}
     }
-    path=path.replace(/\\.git$/i,'');
+    path=path.replace(/\.git$/i,'');
     const parts=path.split('/');
     return parts.length===2&&/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(parts[0])&&/^[A-Za-z0-9._-]+$/.test(parts[1])?parts[0]+'/'+parts[1]:null;
   }
