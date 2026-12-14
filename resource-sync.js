@@ -85,10 +85,14 @@
     const s=String(raw||'').trim();
     if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
     try{
-      const u=new URL(s);
-      if(u.hostname.includes('youtu.be'))return u.pathname.replace(/^\//,'').slice(0,11)||null;
-      if(u.searchParams.get('v'))return u.searchParams.get('v');
-      const m=u.pathname.match(/\/embed\/([A-Za-z0-9_-]{11})/);return m?m[1]:null;
+      const u=new URL(s),host=u.hostname.toLowerCase();
+      let id=null;
+      if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||null;
+      else if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(host)){
+        id=u.searchParams.get('v');
+        if(!id){const m=u.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})\/?$/);id=m?m[1]:null;}
+      }
+      return typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
     }catch(_e){return null}
   }
   function loadYouTubeApi(){
