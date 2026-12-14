@@ -10,7 +10,7 @@ There are no published releases yet. Do not tag a release until the following ch
 - [ ] The Pages build and deployment workflow succeeds.
 - [x] README setup instructions have been exercised by the clean-checkout CI workflow.
 - [ ] Generated curriculum and progress data validate successfully.
-- [x] The tracked source/configuration files were reviewed for obvious committed secrets; no token/private-key patterns were found.
+- [x] Basic repository code searches for common token/private-key patterns returned no matches; this is not a full secret scan.
 - [x] Version number and release notes accurately describe the v0.1.0 release candidate.
 
 ## Publishing
