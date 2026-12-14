@@ -86,6 +86,8 @@ Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch wh
 | `tests/qa-playwright.mjs` | End-to-end browser regression suite |
 | `.github/workflows/qa.yml` | Pull request and push QA workflow |
 | `.github/workflows/pages.yml` | GitHub Pages build and deployment workflow |
+| `.github/workflows/release.yml` | Guarded first-release workflow |
+| `RELEASE_NOTES_v0.1.0.md` | Prepared notes for the first public release |
 | `fcc-config.json` | freeCodeCamp profile configuration |
 
 Generated curriculum/progress JSON, browser artifacts, and installed dependencies are not source-of-truth files; the workflows generate the data they need.
