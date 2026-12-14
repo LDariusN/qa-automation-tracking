@@ -86,7 +86,7 @@ Generated curriculum/progress JSON, browser artifacts, and installed dependencie
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md), and the first-release gates are documented in [RELEASING.md](RELEASING.md).
 
 ## Security
 
