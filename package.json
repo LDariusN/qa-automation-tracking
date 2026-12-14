@@ -12,7 +12,8 @@
     "build:curriculum": "node scripts/build-fcc-curriculum.mjs",
     "sync:progress": "node scripts/update-fcc-progress.mjs",
     "qa": "node tests/qa-playwright.mjs",
-    "test": "npm run qa"
+    "test:unit": "node --test tests/*.test.mjs",
+    "test": "npm run test:unit && npm run qa"
   },
   "devDependencies": {
     "playwright": "1.63.0"
