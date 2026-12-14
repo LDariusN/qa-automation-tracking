@@ -78,6 +78,8 @@ Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch wh
 | `phase13-interview-cv.html` | Standalone interview and CV preparation companion |
 | `package.json` | Project metadata, scripts, and pinned Playwright dependency |
 | `package-lock.json` | Exact npm dependency resolution for reproducible installs |
+| `CHANGELOG.md` | User-visible changes and release notes |
+| `.env.example` | Placeholder-only example for optional environment configuration |
 | `scripts/build-fcc-curriculum.mjs` | Fetches and assembles freeCodeCamp JavaScript v9 curriculum data |
 | `scripts/update-fcc-progress.mjs` | Reads the configured public freeCodeCamp profile and writes progress data |
 | `tests/qa-playwright.mjs` | End-to-end browser regression suite |
