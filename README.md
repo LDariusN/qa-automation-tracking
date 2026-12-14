@@ -62,10 +62,11 @@ The QA script expects the generated `fcc-javascript-v9.json` and `fcc-progress.j
 
 ## GitHub Actions
 
-Two workflows are included:
+Three workflows are included:
 
 - **Roadmap QA** runs on pushes and pull requests targeting `main`, and can also be started manually. It generates curriculum/progress data, installs Chromium, and runs Playwright.
 - **Deploy QA Automation Roadmap** builds and deploys the GitHub Pages site on pushes to `main`, on a daily scheduled refresh, or when manually dispatched.
+- **Publish first release** publishes `v0.1.0` only after a successful main-branch Pages deployment and a passing Roadmap QA run for the same commit; it skips duplicate releases.
 
 Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch when you need an immediate refresh.
 
