@@ -1,6 +1,7 @@
 name: Deploy QA Automation Roadmap
 
 on:
+  # Deploy the latest application after every default-branch update.
   push:
     branches: [main]
   workflow_dispatch:
