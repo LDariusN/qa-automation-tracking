@@ -5,7 +5,7 @@ There are no published releases yet. Do not tag a release until the following ch
 ## Before the first release
 
 - [x] The maintainer has selected and committed an explicit open-source license.
-- [x] A real package-lock.json has been generated with npm and committed.
+- [x] A committed npm lockfile is validated by a successful clean `npm ci` in GitHub Actions.
 - [ ] CI uses npm ci and passes on the release commit.
 - [ ] The Pages build and deployment workflow succeeds.
 - [x] README setup instructions have been exercised by the clean-checkout CI workflow.
