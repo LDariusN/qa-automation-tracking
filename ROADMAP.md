@@ -11,7 +11,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 - [x] Public-profile progress synchronization.
 - [x] Shared resource-sync observation helpers.
 - [x] Playwright browser regression suite.
-- [x] GitHub Actions QA and Pages deployment workflows.
+- [x] GitHub Actions QA, Pages deployment, and guarded first-release workflows.
 
 ## Next priorities
 
