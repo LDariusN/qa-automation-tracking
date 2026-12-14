@@ -31,7 +31,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 ### Open-source readiness
 - [ ] Select and publish an explicit open-source license.
 - [x] Document setup, project structure, testing, and contribution expectations.
-- [ ] Add issue templates and a release checklist.
+- [x] Add issue templates and a release checklist.
 - [ ] Publish a first versioned release after license and verification work is complete.
 
 ## Prioritization
