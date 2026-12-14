@@ -17,6 +17,7 @@ concurrency:
 jobs:
   functional:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,22 +27,22 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-          # No lockfile yet; keep the workflow independent of cache metadata.
+          # A committed lockfile is tracked as a follow-up; avoid cache assumptions.
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Build FCC curriculum
-        run: node scripts/build-fcc-curriculum.mjs
+        run: npm run build:curriculum
 
       - name: Sync FCC progress
-        run: node scripts/update-fcc-progress.mjs
+        run: npm run sync:progress
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
       - name: Run browser QA
-        run: npm run qa
+        run: npm test
 
       - name: Upload visual smoke artifacts
         if: always()
