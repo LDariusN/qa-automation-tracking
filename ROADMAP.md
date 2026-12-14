@@ -16,7 +16,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 ## Next priorities
 
 ### Reliability and maintainability
-- [ ] Add a committed npm lockfile and move CI to deterministic `npm ci` installs.
+- [x] Add a committed npm lockfile and move CI to deterministic `npm ci` installs.
 - [ ] Add a documented data-validation step for generated curriculum and progress files.
 - [ ] Review external integrations for API changes, rate limits, and graceful failure behavior.
 - [ ] Split the large single-page application into maintainable modules without changing behavior.
@@ -29,7 +29,7 @@ This roadmap describes possible next steps for QA Automation Roadmap. Items are 
 - [ ] Validate the main workflows across current desktop and mobile browsers.
 
 ### Open-source readiness
-- [ ] Select and publish an explicit open-source license.
+- [x] Select and publish an explicit open-source license.
 - [x] Document setup, project structure, testing, and contribution expectations.
 - [x] Add issue templates and a release checklist.
 - [ ] Publish a first versioned release after license and verification work is complete.
