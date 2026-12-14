@@ -26,11 +26,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          package-manager-cache: false
-          # A committed lockfile is tracked as a follow-up; avoid cache assumptions.
+          package-manager-cache: true
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build FCC curriculum
         run: npm run build:curriculum
@@ -49,8 +48,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: qa-visual-smoke
-          path: |
-            artifacts/
-            package-lock.json
+          path: artifacts/
           if-no-files-found: ignore
           retention-days: 7
