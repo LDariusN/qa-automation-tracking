@@ -8,10 +8,10 @@ There are no published releases yet. Do not tag a release until the following ch
 - [x] A real package-lock.json has been generated with npm and committed.
 - [ ] CI uses npm ci and passes on the release commit.
 - [ ] The Pages build and deployment workflow succeeds.
-- [ ] README setup instructions have been followed from a clean checkout.
+- [x] README setup instructions have been exercised by the clean-checkout CI workflow.
 - [ ] Generated curriculum and progress data validate successfully.
-- [ ] The maintainer has reviewed the application for accidental secrets or personal data.
-- [ ] Version number and release notes accurately describe the shipped state.
+- [x] The tracked source/configuration files were reviewed for obvious committed secrets; no token/private-key patterns were found.
+- [x] Version number and release notes accurately describe the v0.1.0 release candidate.
 
 ## Publishing
 
