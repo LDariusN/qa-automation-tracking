@@ -75,6 +75,7 @@ Scheduled GitHub Actions runs can be delayed by GitHub. Use workflow dispatch wh
 | --- | --- |
 | `index.html` | Main browser application and roadmap UI |
 | `resource-sync.js` | Shared external-resource observation and sync helpers |
+| `phase13-interview-cv.html` | Standalone interview and CV preparation companion |
 | `package.json` | Project metadata, scripts, and pinned Playwright dependency |
 | `package-lock.json` | Exact npm dependency resolution for reproducible installs |
 | `scripts/build-fcc-curriculum.mjs` | Fetches and assembles freeCodeCamp JavaScript v9 curriculum data |
@@ -88,7 +89,7 @@ Generated curriculum/progress JSON, browser artifacts, and installed dependencie
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md), and the first-release gates are documented in [RELEASING.md](RELEASING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and pull-request expectations. Proposed work is tracked in [ROADMAP.md](ROADMAP.md) and the [project roadmap issue](https://github.com/LDariusN/qa-automation-tracking/issues/7). Good first contributions: [resource-sync edge tests](https://github.com/LDariusN/qa-automation-tracking/issues/4), [keyboard/accessibility checks](https://github.com/LDariusN/qa-automation-tracking/issues/5), and [resource-adapter documentation](https://github.com/LDariusN/qa-automation-tracking/issues/6). First-release gates are documented in [RELEASING.md](RELEASING.md).
 
 ## Security
 
